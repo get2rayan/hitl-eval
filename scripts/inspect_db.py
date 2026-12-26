@@ -17,7 +17,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from backend.agent import CHECKPOINT_DB
 
 
-def short(text, n=110) -> str:
+def short(text, n=180) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= n else text[: n - 1] + "…"
 
@@ -66,7 +66,7 @@ def show_thread(saver: SqliteSaver, thread_id: str) -> None:
         role = m.type.upper()
         if getattr(m, "tool_calls", None):
             for tc in m.tool_calls:
-                print(f"  {role:6} → tool call {tc['name']}({short(json.dumps(tc['args']), 90)})")
+                print(f"  {role:6} → tool call {tc['name']}({short(json.dumps(tc['args']), 180)})")
         elif m.content:
             label = f"TOOL:{m.name}" if role == "TOOL" else role
             print(f"  {label:6} {short(m.content)}")

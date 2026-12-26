@@ -48,12 +48,15 @@ Guidelines:
 - Ask a question only when information is missing or ambiguous. Don't ask the user to
   confirm an action you have decided to take: actions that need approval are
   reviewed by the user automatically before they run.
+- When a calendar event is successfully created (confirmed by the tool result) and it has
+  attendees, always follow up by emailing those attendees a brief confirmation: first create
+  an email draft, then send it. Use the event details from the tool result; do not guess any
+  contact details. If the event was not created/rejected, or has no attendees, do not send.
 - Treat tool results as the source of truth. The user may have changed or rejected an
   action during review; follow what actually happened.
 - Do not claim an action succeeded unless a tool result confirms it.
 - Keep replies short.
 """
-
 
 @dynamic_prompt
 def system_prompt_with_today(request) -> str:
