@@ -65,20 +65,8 @@ def system_prompt_with_today(request) -> str:
     return SYSTEM_PROMPT.format(now=now.strftime("%A %d %B %Y, %H:%M"), tz=settings.timezone)
 
 
-@lru_cache(maxsize=1)
-def get_agent():
-    """Build the agent once per process."""
-    llm = ChatOpenAI(
-        model=settings.model,
-        api_key=settings.openrouter_api_key,
-        base_url=OPENROUTER_BASE_URL,
-        temperature=0,
-        max_tokens=settings.max_tokens,
-    )
-
-    # check_same_thread=False is safe: SqliteSaver serialises access with its own lock.
-    checkpointer = SqliteSaver(sqlite3.connect(CHECKPOINT_DB, check_same_thread=False))
-
+def build_agent(llm, checkpointer):
+    """Assemble the agent from a model and a checkpointer, so evals can supply their own."""
     return create_agent(
         model=llm,
         tools=ALL_TOOLS,
@@ -88,3 +76,22 @@ def get_agent():
         ],
         checkpointer=checkpointer,
     )
+
+
+def make_llm():
+    """The real model, configured from .env. The app and the evals both use this."""
+    return ChatOpenAI(
+        model=settings.model,
+        api_key=settings.openrouter_api_key,
+        base_url=OPENROUTER_BASE_URL,
+        temperature=0,
+        max_tokens=settings.max_tokens,
+    )
+
+
+@lru_cache(maxsize=1)
+def get_agent():
+    """Build the agent once per process."""
+    # check_same_thread=False is safe: SqliteSaver serialises access with its own lock.
+    checkpointer = SqliteSaver(sqlite3.connect(CHECKPOINT_DB, check_same_thread=False))
+    return build_agent(make_llm(), checkpointer)

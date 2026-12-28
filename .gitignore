@@ -18,3 +18,4 @@ __pycache__/
 .vscode/
 
 plan_resources/
+runs/

@@ -12,7 +12,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
     openrouter_api_key: str = ""
-    model: str = "deepseek/deepseek-v4.1-flash"
+    model: str = ""
+    judge_model: str = ""
+    # model: str = "deepseek/deepseek-v4.1-flash"
     # Cap on tokens per LLM reply (includes the model's hidden reasoning). Without it,
     # OpenRouter reserves credits for the model's maximum output (e.g. 131k tokens).
     max_tokens: int = 4096
