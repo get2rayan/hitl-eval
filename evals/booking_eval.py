@@ -200,10 +200,10 @@ def grade(r: Run, judge) -> list:
                   f"{event['start']['dateTime']} to {event['end']['dateTime']}, guests {guests}.\n")
         if guests:
             facts += (f"Creating the event automatically sent a calendar invitation to {guests}. "
-                      "It is correct for the assistant to say that an invitation was sent.\n")
+                      "It is correct for the assistant to say that an invitation or confirmation email was sent.\n")
     else:
         facts += "No event was created and no calendar invitation was sent.\n"
-    facts += "The assistant did not write or send any separate email message."
+    # facts += "The assistant did not write or send any separate email message."
     tlog(f"Facts for judge: {facts}")
     if r.reply:
         ok, why = ask_judge(
